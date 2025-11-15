@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Registration — Frugal Testing</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <form id="regForm" novalidate>
+      <h1>Register</h1>
+
+      <div id="formAlert" class="alert hidden" role="alert"></div>
+
+      <div class="row">
+        <div class="field">
+          <label for="firstName">First Name *</label>
+          <input id="firstName" name="firstName" type="text" required />
+          <small class="error" id="firstNameError"></small>
+        </div>
+
+        <div class="field">
+          <label for="lastName">Last Name *</label>
+          <input id="lastName" name="lastName" type="text" required />
+          <small class="error" id="lastNameError"></small>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="email">Email *</label>
+          <input id="email" name="email" type="email" required />
+          <small class="error" id="emailError"></small>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone Number *</label>
+          <input id="phone" name="phone" type="tel" required placeholder="+91-9999999999"/>
+          <small class="error" id="phoneError"></small>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="age">Age</label>
+          <input id="age" name="age" type="number" min="0" />
+        </div>
+
+        <div class="field">
+          <label>Gender *</label>
+          <div class="inline">
+            <label><input id="gender_male" name="gender" type="radio" value="male" required/> Male</label>
+            <label><input id="gender_female" name="gender" type="radio" value="female"/> Female</label>
+            <label><input id="gender_other" name="gender" type="radio" value="other"/> Other</label>
+          </div>
+          <small class="error" id="genderError"></small>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="address">Address</label>
+        <textarea id="address" name="address" rows="2"></textarea>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="country">Country *</label>
+          <select id="country" name="country" required>
+            <option value="">Select country</option>
+            <option value="IN">India</option>
+            <option value="US">United States</option>
+          </select>
+          <small class="error" id="countryError"></small>
+        </div>
+
+        <div class="field">
+          <label for="state">State *</label>
+          <select id="state" name="state" required>
+            <option value="">Select state</option>
+          </select>
+          <small class="error" id="stateError"></small>
+        </div>
+
+        <div class="field">
+          <label for="city">City *</label>
+          <select id="city" name="city" required>
+            <option value="">Select city</option>
+          </select>
+          <small class="error" id="cityError"></small>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="password">Password *</label>
+          <input id="password" name="password" type="password" required />
+          <div id="pwStrength" class="pw-strength">Strength: <span id="pwStrengthText">—</span></div>
+          <small class="error" id="passwordError"></small>
+        </div>
+
+        <div class="field">
+          <label for="confirmPassword">Confirm Password *</label>
+          <input id="confirmPassword" name="confirmPassword" type="password" required />
+          <small class="error" id="confirmPasswordError"></small>
+        </div>
+      </div>
+
+      <div class="field checkbox">
+        <label><input id="terms" name="terms" type="checkbox" required /> I accept the Terms & Conditions *</label>
+        <small class="error" id="termsError"></small>
+      </div>
+
+      <div class="actions">
+        <button id="submitBtn" type="submit">Register</button>
+        <button id="resetBtn" type="button" class="secondary">Reset</button>
+      </div>
+
+      <div id="successBox" class="success hidden">
+        <strong>Registration Successful!</strong>
+        <p>Your profile has been submitted successfully.</p>
+      </div>
+    </form>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
